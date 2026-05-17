@@ -1,0 +1,65 @@
+// ─────────────────────────────────────────────────────────
+//  Prisma Schema — Goal Tracker
+//
+//  Models are intentionally minimal stubs for now.
+//  Add fields when you implement each feature.
+// ─────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+//  ENUMS
+// ─────────────────────────────────────────────
+
+enum Role {
+  EMPLOYEE
+  MANAGER
+  ADMIN
+}
+
+// ─────────────────────────────────────────────
+//  MODELS  (stubs — expand per feature)
+// ─────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(EMPLOYEE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // TODO: Add relations when Goal model is created
+  // goals     Goal[]
+
+  @@map("users")
+}
+
+// Future models — uncomment and expand when needed:
+
+// model Goal {
+//   id          String   @id @default(uuid())
+//   title       String
+//   description String?
+//   status      GoalStatus @default(DRAFT)
+//   ownerId     String
+//   owner       User     @relation(fields: [ownerId], references: [id])
+//   createdAt   DateTime @default(now())
+//   updatedAt   DateTime @updatedAt
+//   @@map("goals")
+// }
+
+// enum GoalStatus {
+//   DRAFT
+//   ACTIVE
+//   COMPLETED
+//   CANCELLED
+// }
